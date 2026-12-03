@@ -16,3 +16,10 @@ public class ReservationFerry : IReservation
     public decimal Prix => 72m * _voyageurs;
     public decimal FraisDossier => 15m;
 }
+
+// Le guichet qui vend les billets de ferry : seul endroit qui fait new ReservationFerry
+public class GuichetFerry : ServiceReservation
+{
+    protected override IReservation CreerReservation(string destination, int voyageurs) =>
+        new ReservationFerry(destination, voyageurs);
+}

@@ -34,10 +34,3 @@ public class GuichetTrain : ServiceReservation
     protected override IReservation CreerReservation(string destination, int voyageurs) =>
         new ReservationTrain(destination, voyageurs);
 }
-
-// Partie A.3 : ajout du ferry sans modifier le code existant
-public class GuichetFerry : ServiceReservation
-{
-    protected override IReservation CreerReservation(string destination, int voyageurs) =>
-        new ReservationFerry(destination, voyageurs);
-}
