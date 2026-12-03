@@ -28,3 +28,10 @@ et à modifier  seulement l'endroit où on abonne les services (`vol.Abonner(...
 Si un abonné lève une exception, la boucle s'arrête et les abonnés suivants ne sont pas prévenus.
 il faudrait mettre un `try/catch` autour de chaque `SurRetard` pour continuer avec les autres.
 
+
+## Question 6 · Nouvelle exigence
+
+pour les trois loueurs qui ont chacun leur API j'utiliserais un Adapter : une interface commune `ILoueur` et un adaptateur par loueur, comme pour Hotelio.
+pour les options (GPS, siège enfant, conducteur supplémentaire) un Decorator, chaque option enveloppe la location et ajoute son prix, comme ça on peut les combiner sans faire une classe par combinaison.
+et pour prévenir le client si la voiture n'est plus dispo un Observer, le client s'abonne à sa réservation comme pour les retards de vol.
+on ne modifie aucune classe existante, on ajoute juste des nouvelles classes donc `ServiceReservation`, `Comparateur`, `Vol` et les formules restent inchangées.
